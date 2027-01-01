@@ -7,7 +7,7 @@ import { handleError } from '../utils/handleError.js';
 export async function register(req, res) {
   try {
     const { name, email, password } = req.body || {};
-    if (!name || !email || !password) {
+    if (!name || typeof email !== 'string' || typeof password !== 'string') {
       return res.status(400).json({ message: 'Name, email and password are required' });
     }
     if (password.length < 6) {
@@ -30,7 +30,7 @@ export async function register(req, res) {
 export async function login(req, res) {
   try {
     const { email, password } = req.body || {};
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string') {
       return res.status(400).json({ message: 'Email and password are required' });
     }
     const user = await User.findOne({ email });
