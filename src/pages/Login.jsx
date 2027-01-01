@@ -29,7 +29,7 @@ export default function Login() {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="paper" onSubmit={handleSubmit}>
       <h1>Log in</h1>
       <Field label="Email" type="email" value={email} onChange={setEmail} required />
       <Field label="Password" type="password" value={password} onChange={setPassword} required />

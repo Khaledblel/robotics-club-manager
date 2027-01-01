@@ -84,25 +84,25 @@ export default function PartList({ robotId, canEdit }) {
   if (error) return <p className="error">{error}</p>;
 
   return (
-    <section>
+    <section className="paper">
       <h2>Parts</h2>
-      {parts.length === 0 && <p>No part yet.</p>}
+      <p className="muted">{parts.length === 0 ? 'No part yet.' : 'A ticked part is installed.'}</p>
       <ul>
         {parts.map((part) => (
           <li key={part._id}>
-            <label>
+            <label className="grow check">
               <input
                 type="checkbox"
                 checked={part.installed}
                 onChange={() => handleToggle(part)}
                 disabled={!canEdit}
               />
-              {part.quantity} x {part.name}
+              {part.quantity} × {part.name}
             </label>
             {canEdit && (
               <>
-                <button onClick={() => fillForm(part)}>Edit</button>
-                <button onClick={() => handleDelete(part._id)}>Delete</button>
+                <button className="quiet" onClick={() => fillForm(part)}>Edit</button>
+                <button className="quiet" onClick={() => handleDelete(part._id)}>Delete</button>
               </>
             )}
           </li>

@@ -74,18 +74,23 @@ export default function TestLogList({ robotId, canEdit }) {
   if (error) return <p className="error">{error}</p>;
 
   return (
-    <section>
+    <section className="paper">
       <h2>Tests</h2>
-      {testLogs.length === 0 && <p>No test yet.</p>}
+      {testLogs.length === 0 && <p className="muted">No test yet.</p>}
       <ul>
         {testLogs.map((testLog) => (
           <li key={testLog._id}>
-            {testLog.result} on {new Date(testLog.createdAt).toLocaleDateString('en-GB')} by {testLog.author?.name}
-            <p>{testLog.note}</p>
+            <span className={`led ${testLog.result}`}>{testLog.result}</span>
+            <div className="grow">
+              <p>{testLog.note}</p>
+              <p className="muted">
+                {new Date(testLog.createdAt).toLocaleDateString('en-GB', { dateStyle: 'medium' })}, {testLog.author?.name}
+              </p>
+            </div>
             {canEdit && (
               <>
-                <button onClick={() => fillForm(testLog)}>Edit</button>
-                <button onClick={() => handleDelete(testLog._id)}>Delete</button>
+                <button className="quiet" onClick={() => fillForm(testLog)}>Edit</button>
+                <button className="quiet" onClick={() => handleDelete(testLog._id)}>Delete</button>
               </>
             )}
           </li>

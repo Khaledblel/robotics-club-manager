@@ -49,11 +49,15 @@ export default function Profile() {
   if (error) return <p className="error">{error}</p>;
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="paper" onSubmit={handleSubmit}>
       <h1>Profile</h1>
-      <p>Name: {account.name}</p>
-      <p>Email: {account.email}</p>
-      <p>Role: {account.role}</p>
+      <p>
+        Name: {account.name}
+        <br />
+        Email: {account.email}
+        <br />
+        Role: {account.role}
+      </p>
       <Field label="Speciality" value={speciality} onChange={setSpeciality} />
       <Field label="Phone" value={phone} onChange={setPhone} />
       <Field label="Bio" value={bio} onChange={setBio} />

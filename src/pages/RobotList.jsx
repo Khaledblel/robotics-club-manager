@@ -28,19 +28,21 @@ export default function RobotList() {
 
   return (
     <>
-      <h1>Robots</h1>
-      {user.role === 'admin' && <Link to="/robots/new">New robot</Link>}
-      {robots.length === 0 && <p>There is no robot yet.</p>}
-      <div className="cards">
+      <header className="row">
+        <h1>Robots</h1>
+        {user.role === 'admin' && <Link to="/robots/new" className="button">New robot</Link>}
+      </header>
+      {robots.length === 0 && <p className="empty">There is no robot yet.</p>}
+      <div className="chips">
         {robots.map((robot) => (
-          <article key={robot._id} className="card">
-            <h2>
-              <Link to={`/robots/${robot._id}`}>{robot.name}</Link>
-            </h2>
-            <p>{robot.status}</p>
+          <Link key={robot._id} to={`/robots/${robot._id}`} className="chip">
+            <h2>{robot.name}</h2>
             <p>{robot.description}</p>
-            <p>Builders: {robot.builders.length}</p>
-          </article>
+            <div className="row">
+              <span className={`led ${robot.status}`}>{robot.status}</span>
+              <span>Builders: {robot.builders.length}</span>
+            </div>
+          </Link>
         ))}
       </div>
     </>

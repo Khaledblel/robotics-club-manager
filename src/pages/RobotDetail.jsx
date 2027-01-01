@@ -66,25 +66,33 @@ export default function RobotDetail() {
 
   return (
     <>
-      <h1>{robot.name}</h1>
-      <p>{robot.status}</p>
-      <p>{robot.description}</p>
-      <p>Builders: {robot.builders.map((builder) => builder.name).join(', ') || 'nobody yet'}</p>
-      {isBuilder ? (
-        <button onClick={() => handleMembership('leave')} disabled={saving}>Leave</button>
-      ) : (
-        <button onClick={() => handleMembership('join')} disabled={saving}>Join</button>
-      )}
-      {isAdmin && (
-        <>
-          <Link to={`/robots/${id}/edit`}>Edit</Link>
-          <button onClick={handleDelete} disabled={saving}>Delete</button>
-        </>
-      )}
-      {actionError && <p className="error">{actionError}</p>}
-      <PartList robotId={id} canEdit={isBuilder || isAdmin} />
-      <TestLogList robotId={id} canEdit={isBuilder || isAdmin} />
-      {(isBuilder || isAdmin) && <RobotAdvice robotId={id} />}
+      <header className="chip">
+        <div className="row">
+          <h1>{robot.name}</h1>
+          <span className={`led ${robot.status}`}>{robot.status}</span>
+        </div>
+        <p>{robot.description}</p>
+        <p>Builders: {robot.builders.map((builder) => builder.name).join(', ') || 'nobody yet'}</p>
+        <div className="actions">
+          {isBuilder ? (
+            <button className="quiet" onClick={() => handleMembership('leave')} disabled={saving}>Leave</button>
+          ) : (
+            <button onClick={() => handleMembership('join')} disabled={saving}>Join</button>
+          )}
+          {isAdmin && (
+            <>
+              <Link to={`/robots/${id}/edit`} className="button quiet">Edit</Link>
+              <button className="quiet" onClick={handleDelete} disabled={saving}>Delete</button>
+            </>
+          )}
+        </div>
+        {actionError && <p className="error">{actionError}</p>}
+      </header>
+      <div className="sheets">
+        <PartList robotId={id} canEdit={isBuilder || isAdmin} />
+        <TestLogList robotId={id} canEdit={isBuilder || isAdmin} />
+        {(isBuilder || isAdmin) && <RobotAdvice robotId={id} />}
+      </div>
     </>
   );
 }

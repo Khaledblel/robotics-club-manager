@@ -20,7 +20,7 @@ export default function RobotAdvice({ robotId }) {
   };
 
   return (
-    <section className="card">
+    <section className="paper wide">
       <h2>What next?</h2>
       {advice && <p>{advice}</p>}
       {error && <p className="error">{error}</p>}

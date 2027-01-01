@@ -51,7 +51,7 @@ export default function RobotForm() {
   if (error) return <p className="error">{error}</p>;
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="paper" onSubmit={handleSubmit}>
       <h1>{id ? 'Edit robot' : 'New robot'}</h1>
       <Field label="Name" value={name} onChange={setName} required />
       <Field label="Description" value={description} onChange={setDescription} />

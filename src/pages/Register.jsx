@@ -26,7 +26,7 @@ export default function Register() {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="paper" onSubmit={handleSubmit}>
       <h1>Register</h1>
       <Field label="Name" value={name} onChange={setName} required />
       <Field label="Email" type="email" value={email} onChange={setEmail} required />

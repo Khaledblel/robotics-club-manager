@@ -8,11 +8,12 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
+      <span className="brand">Robotics Club</span>
       {user ? (
         <>
           <NavLink to="/">Robots</NavLink>
           <NavLink to="/profile">Profile</NavLink>
-          <button onClick={() => dispatch(logout())}>Log out ({user.name})</button>
+          <button className="quiet" onClick={() => dispatch(logout())}>Log out ({user.name})</button>
         </>
       ) : (
         <>
