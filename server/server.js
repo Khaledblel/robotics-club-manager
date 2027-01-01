@@ -23,7 +23,8 @@ app.use('/api/robots', robotRoutes);
 async function startServer() {
   try {
     await mongoose.connect(process.env.MONGO_URI);
-    app.listen(PORT, () => {
+    app.listen(PORT, (err) => {
+      if (err) throw err;
       console.log(`Server running on port ${PORT}`);
     });
   } catch (err) {
