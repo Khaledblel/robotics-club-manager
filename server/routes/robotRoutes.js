@@ -17,6 +17,7 @@ import {
   updateTestLog,
   deleteTestLog
 } from '../controllers/testLogController.js';
+import { getAdvice } from '../controllers/adviceController.js';
 
 const router = express.Router();
 
@@ -37,5 +38,7 @@ router.get('/:id/tests', protect, getTestLogs);
 router.post('/:id/tests', protect, builderOnly, createTestLog);
 router.put('/:id/tests/:testId', protect, builderOnly, updateTestLog);
 router.delete('/:id/tests/:testId', protect, builderOnly, deleteTestLog);
+
+router.post('/:id/advice', protect, builderOnly, getAdvice);
 
 export default router;

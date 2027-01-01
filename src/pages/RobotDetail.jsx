@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import api, { getErrorMessage } from '../services/api';
 import PartList from '../components/PartList';
 import TestLogList from '../components/TestLogList';
+import RobotAdvice from '../components/RobotAdvice';
 
 export default function RobotDetail() {
   const { id } = useParams();
@@ -83,6 +84,7 @@ export default function RobotDetail() {
       {actionError && <p className="error">{actionError}</p>}
       <PartList robotId={id} canEdit={isBuilder || isAdmin} />
       <TestLogList robotId={id} canEdit={isBuilder || isAdmin} />
+      {(isBuilder || isAdmin) && <RobotAdvice robotId={id} />}
     </>
   );
 }
