@@ -21,10 +21,26 @@ main {
   margin-bottom: 1rem;
 }
 
-.field input {
+.field input,
+.field select {
   display: block;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid #ccc;
 }
 
 .error {
   color: #b00020;
+}
+
+.success {
+  color: #1b6e2e;
 }
